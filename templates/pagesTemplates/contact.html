@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block title %}
+Contact
+{% endblock %}
+
+{% block content %}
+    <h1>Contact Page</h1>
+    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minima molestiae dolore odio cum at vitae, mollitia non iste numquam possimus illum reiciendis corrupti. Ut doloremque dolorem, quisquam illum sapiente nostrum.</p>
+    <hr>
+    <p>Name: {{ name }}</p>
+    <p>Address: {{ address }}</p>
+    <p>Email: {{ email }}</p>
+{% endblock %}
+

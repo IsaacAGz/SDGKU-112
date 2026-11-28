@@ -1,13 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
-</head>
-<body>
-    <h1>Home Page View</h1>
-    <h3>Hello World from Django</h3>
-    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nemo earum accusantium quia. Dolor ut nemo minus iure magnam perferendis expedita! Ad molestias asperiores ullam iste temporibus porro architecto accusantium. Accusamus?</p>
-</body>
-</html>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Home Page</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum, perferendis? Cupiditate porro totam ea molestias fugiat nulla non! Pariatur commodi ut incidunt excepturi? A velit, id repudiandae iusto assumenda quis!</p>
+    <img width="500" src="{% static 'images/taj.jpg' %}">
+</div>
+{% endblock %}
+
+{% block js %}
+    <script src="{% static 'js/home.js' %}"></script>
+{% endblock %}
