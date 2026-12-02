@@ -25,3 +25,7 @@
 - python manage.py runserver
 3. Verify no issues:
 - python mange.py check
+4. when creating a model:
+- python manage.py makemigrations
+5. to apply migrations to database
+- python manage.py migrate

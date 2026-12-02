@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block title %}
+Posts
+{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Posts Page</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum, perferendis? Cupiditate porro totam ea molestias fugiat nulla non! Pariatur commodi ut incidunt excepturi? A velit, id repudiandae iusto assumenda quis!</p>
+    <img width="500" src="{% static 'images/taj.jpg' %}">
+</div>
+<div>
+    <p>Name: {{ name }}</p>
+    <p>Address: {{ address }}</p>
+    <p>Email: {{ email }}</p>
+</div>
+{% endblock %}
+
+{% block js %}
+    <script src="{% static 'js/home.js' %}"></script>
+{% endblock %}
