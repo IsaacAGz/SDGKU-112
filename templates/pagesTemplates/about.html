@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}?v=2">
 {% endblock %}
 
 {% block title %}
@@ -10,9 +10,9 @@ About
 {% endblock %}
 
 {% block content %}
-<div>
+<div class="panel">
     <h1>About Me</h1>
     <p>I am a Software Developer currently learning Django and finishing my Full Stack immersive course at SDGKU</p>
-    <img width="500" src="{% static 'images/taj.jpg' %}">
+    <img class="content-img" src="{% static 'images/taj.jpg' %}" alt="Taj Mahal">
 </div>
 {% endblock %}

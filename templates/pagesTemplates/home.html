@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=2">
 {% endblock %}
 
 {% block title %}
@@ -10,15 +10,16 @@ Home
 {% endblock %}
 
 {% block content %}
-<div>
+<div class="panel mb-4">
     <h1>Home Page</h1>
     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum, perferendis? Cupiditate porro totam ea molestias fugiat nulla non! Pariatur commodi ut incidunt excepturi? A velit, id repudiandae iusto assumenda quis!</p>
-    <img width="500" src="{% static 'images/taj.jpg' %}">
+    <a href="{% url 'post_list' %}" class="btn btn-primary">Read the posts</a>
+    <img class="content-img" src="{% static 'images/taj.jpg' %}" alt="Taj Mahal">
 </div>
-<div>
-    <p>Name: {{ name }}</p>
-    <p>Address: {{ address }}</p>
-    <p>Email: {{ email }}</p>
+<div class="panel">
+    <p class="mb-1"><strong>Name:</strong> {{ name }}</p>
+    <p class="mb-1"><strong>Address:</strong> {{ address }}</p>
+    <p class="mb-0"><strong>Email:</strong> {{ email }}</p>
 </div>
 {% endblock %}
 

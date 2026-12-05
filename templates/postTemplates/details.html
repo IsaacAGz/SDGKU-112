@@ -1,19 +1,23 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Post Detail {{ post.id }}
+    {{ post.title }}
 {% endblock %}
 
 {% block content %}
-    <h1>Post #{{ post.id }}</h1>
-    <h2> Title: {{ post.title }}</h2>
-    <h3>Subtitle {{ post.subtitle }}</h3>
-    <span><strong>Author: {{ post.author }}</strong> | </span>
-    <span><strong>Date: {{ post.date }}</strong></span><br/>
-    <hr>
-    <p> {{ post.body }}</p>
-    <br/>
+    <a href="{% url 'post_list' %}" class="d-inline-block mb-3 text-decoration-none">&larr; Back to posts</a>
+    <article class="panel">
+        <h1 class="mb-1">{{ post.title }}</h1>
+        {% if post.subtitle %}
+            <h2 class="h5 text-secondary fw-normal">{{ post.subtitle }}</h2>
+        {% endif %}
+        <p class="post-meta">By <strong>{{ post.author }}</strong> &middot; {{ post.date }}</p>
+        <hr>
+        <p>{{ post.body|linebreaksbr }}</p>
 
-    <a href="{% url 'post_edit' post.id %}" class="btn btn-primary">Edit</a>
-    <a href="{% url 'post_delete' post.id %}" class="btn btn-primary">Delete</a>
+        <div class="mt-4 d-flex gap-2">
+            <a href="{% url 'post_edit' post.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'post_delete' post.id %}" class="btn btn-outline-danger">Delete</a>
+        </div>
+    </article>
 {% endblock %}
