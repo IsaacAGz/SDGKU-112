@@ -19,9 +19,36 @@
         <li class="nav-item">
           <a class="nav-link {% if url_name == 'post_list' %}active{% endif %}" href="{% url 'post_list' %}">Posts</a>
         </li>
-        <li class="nav-item ms-lg-2">
-          <a class="btn btn-primary btn-sm" href="{% url 'post_new' %}">+ New Post</a>
+        {% if user.is_authenticated %}
+        <li>
+          <a class="nav-link" href="{%url 'change_password' %}">Change Password</a>
         </li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-primary btn-sm" href="{% url 'post_new' %}">New Post</a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <input type="submit" value="Log Out" class="nav-link">
+          </form>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'post_drafts' %}">My Drafts</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'post_archived' %}">My Archived</a>
+        </li>
+        <li class="nav-link">
+          <span class="badge rounded-pill text-bg-success">{{ user.username }}</span>
+        </li>
+        {% else %}
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-primary btn-sm" href="{% url 'login' %}">Login</a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-primary btn-sm" href="{% url 'signup' %}">Sign Up</a>
+        </li>
+        {% endif %}
       </ul>
     </div>
   </div>

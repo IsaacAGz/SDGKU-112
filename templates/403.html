@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    403
+{% endblock %}
+    
+{% block content %}
+    <h1><strong>Error 403</strong> Forbidden</h1>
+    <p>You don't have access to perform this action</p>
+    <p><a href="{% url 'home' %}">Click Here</a> to go back.</p>
+{% endblock %}

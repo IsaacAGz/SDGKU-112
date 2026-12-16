@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block content %}
+    <h1>Log In</h1>
+    <p>forgot my paswword <a href="{% url 'password_reset' %}">Reset Password</a></p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Log In" class="btn btn-success">
+    </form>
+{% endblock %}
